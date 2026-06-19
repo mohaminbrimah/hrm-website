@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRM Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>HRM Pro</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active" data-target="dashboard-view">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-link" data-target="directory-view">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Directory</span>
+                </a>
+                <a href="#" class="nav-link" data-target="timeoff-view">
+                    <i class="fa-solid fa-calendar-alt"></i>
+                    <span>Time-Off</span>
+                </a>
+                <a href="#" class="nav-link" data-target="recruitment-view">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Recruitment</span>
+                </a>
+                <a href="#" class="nav-link" data-target="performance-view">
+                    <i class="fa-solid fa-star"></i>
+                    <span>Performance</span>
+                </a>
+                <a href="#" class="nav-link" data-target="payroll-view">
+                    <i class="fa-solid fa-money-check-dollar"></i>
+                    <span>Payroll</span>
+                </a>
+                <a href="#" class="nav-link" data-target="settings-view">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Toggle menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h1 id="page-title">Dashboard Overview</h1>
+                </div>
+                <div class="user-profile-container">
+                    <div class="user-profile" id="profile-dropdown-btn">
+                        <div class="avatar">JD</div>
+                        <span class="profile-name">Jane Doe</span>
+                        <i class="fa-solid fa-chevron-down text-sm" style="margin-left: 4px;"></i>
+                    </div>
+                    <div class="profile-dropdown" id="profile-dropdown">
+                        <a href="#"><i class="fa-solid fa-user"></i> My Profile</a>
+                        <a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="text-danger"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                    </div>
+                </div>
+            </header>
+
+            <div class="views-container">
+                
+                <!-- View 1: Dashboard Overview -->
+                <section id="dashboard-view" class="view active">
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-icon"><i class="fa-solid fa-user-group"></i></div>
+                            <div class="kpi-info">
+                                <span class="kpi-label">Total Employees</span>
+                                <span class="kpi-value">142</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon pending"><i class="fa-solid fa-clock"></i></div>
+                            <div class="kpi-info">
+                                <span class="kpi-label">Pending Leaves</span>
+                                <span class="kpi-value highlight">7</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon openings"><i class="fa-solid fa-briefcase"></i></div>
+                            <div class="kpi-info">
+                                <span class="kpi-label">Active Openings</span>
+                                <span class="kpi-value">4</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-columns">
+                        <!-- Upcoming Absences -->
+                        <div class="column-card">
+                            <h2>Upcoming Absences</h2>
+                            <ul class="absence-list">
+                                <li>
+                                    <div class="employee-info">
+                                        <div class="avatar-sm">AS</div>
+                                        <span>Alice Smith</span>
+                                    </div>
+                                    <span class="date-badge">Oct 12 - Oct 14</span>
+                                </li>
+                                <li>
+                                    <div class="employee-info">
+                                        <div class="avatar-sm">MR</div>
+                                        <span>Mark Rivera</span>
+                                    </div>
+                                    <span class="date-badge">Oct 15</span>
+                                </li>
+                                <li>
+                                    <div class="employee-info">
+                                        <div class="avatar-sm">SJ</div>
+                                        <span>Sarah Jenkins</span>
+                                    </div>
+                                    <span class="date-badge">Oct 16 - Oct 20</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- HR Announcements -->
+                        <div class="column-card">
+                            <h2>HR Announcements</h2>
+                            <div class="announcement-feed">
+                                <div class="announcement-item">
+                                    <span class="timestamp">Today, 9:00 AM</span>
+                                    <p>Open enrollment for benefits begins next week. Please review your current plans before the deadline.</p>
+                                </div>
+                                <div class="announcement-item">
+                                    <span class="timestamp">Yesterday, 2:30 PM</span>
+                                    <p>Welcome our new Marketing Director, David Chen, to the team!</p>
+                                </div>
+                                <div class="announcement-item">
+                                    <span class="timestamp">Oct 5, 10:00 AM</span>
+                                    <p>Q3 Town Hall meeting scheduled for this Friday in the main conference room.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- View 2: Employee Directory -->
+                <section id="directory-view" class="view">
+                    <div class="action-bar">
+                        <div class="search-box">
+                            <i class="fa-solid fa-search"></i>
+                            <input type="text" id="employee-search" placeholder="Search employees or departments...">
+                        </div>
+                        <button id="add-employee-btn" class="btn-primary">
+                            <i class="fa-solid fa-plus"></i> Add Employee
+                        </button>
+                    </div>
+                    
+                    <div class="table-card">
+                        <table class="data-table" id="employee-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Start Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="employee-name">Alice Smith</div>
+                                        <div class="employee-role">Senior Software Engineer</div>
+                                    </td>
+                                    <td>Engineering</td>
+                                    <td>Jan 15, 2021</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="employee-name">Mark Rivera</div>
+                                        <div class="employee-role">Product Manager</div>
+                                    </td>
+                                    <td>Product</td>
+                                    <td>Mar 22, 2019</td>
+                                    <td><span class="status-badge leave">On Leave</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="employee-name">Sarah Jenkins</div>
+                                        <div class="employee-role">UX/UI Designer</div>
+                                    </td>
+                                    <td>Design</td>
+                                    <td>Nov 01, 2022</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="employee-name">David Chen</div>
+                                        <div class="employee-role">Marketing Director</div>
+                                    </td>
+                                    <td>Marketing</td>
+                                    <td>Oct 08, 2023</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="employee-name">Emily Carter</div>
+                                        <div class="employee-role">HR Specialist</div>
+                                    </td>
+                                    <td>Human Resources</td>
+                                    <td>Feb 10, 2020</td>
+                                    <td><span class="status-badge active">Active</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- View 3: Time-Off Requests -->
+                <section id="timeoff-view" class="view">
+                    <div class="dashboard-columns" style="margin-bottom: 24px;">
+                        <div class="column-card">
+                            <h2>Leave Balances</h2>
+                            <div class="leave-balance-matrix">
+                                <div class="balance-item">
+                                    <div class="balance-header">
+                                        <span>Annual Leave (14/20 Days)</span>
+                                    </div>
+                                    <div class="micro-progress-bg"><div class="micro-progress-fill success" style="width: 70%;"></div></div>
+                                </div>
+                                <div class="balance-item">
+                                    <div class="balance-header">
+                                        <span>Sick Leave (2/5 Days)</span>
+                                    </div>
+                                    <div class="micro-progress-bg"><div class="micro-progress-fill warning" style="width: 40%;"></div></div>
+                                </div>
+                                <div class="balance-item">
+                                    <div class="balance-header">
+                                        <span>Parental Leave (0/12 Weeks)</span>
+                                    </div>
+                                    <div class="micro-progress-bg"><div class="micro-progress-fill" style="width: 0%;"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column-card">
+                            <h2>Team Calendar (Oct)</h2>
+                            <div class="calendar-widget">
+                                <div class="cal-days">
+                                    <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span>
+                                </div>
+                                <div class="cal-grid">
+                                    <div class="cal-cell">1</div><div class="cal-cell">2</div><div class="cal-cell blocked">3</div><div class="cal-cell">4</div><div class="cal-cell">5</div>
+                                    <div class="cal-cell">8</div><div class="cal-cell">9</div><div class="cal-cell requested">10</div><div class="cal-cell requested">11</div><div class="cal-cell">12</div>
+                                    <div class="cal-cell">15</div><div class="cal-cell blocked">16</div><div class="cal-cell blocked">17</div><div class="cal-cell">18</div><div class="cal-cell">19</div>
+                                </div>
+                                <div class="cal-legend">
+                                    <span class="legend-item"><span class="dot blocked-dot"></span> Blocked</span>
+                                    <span class="legend-item"><span class="dot requested-dot"></span> Requested</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="list-card">
+                        <h2>Pending Requests</h2>
+                        <div class="request-list">
+                            <div class="request-item">
+                                <div class="request-details">
+                                    <div class="request-employee">John Adams</div>
+                                    <div class="request-meta">
+                                        <span class="leave-type">Annual Leave</span>
+                                        <span class="leave-dates"><i class="fa-regular fa-calendar"></i> Nov 1 - Nov 5</span>
+                                    </div>
+                                </div>
+                                <div class="request-actions">
+                                    <button class="btn-approve"><i class="fa-solid fa-check"></i> Approve</button>
+                                    <button class="btn-reject"><i class="fa-solid fa-xmark"></i> Reject</button>
+                                </div>
+                            </div>
+                            <div class="request-item">
+                                <div class="request-details">
+                                    <div class="request-employee">Emily Carter</div>
+                                    <div class="request-meta">
+                                        <span class="leave-type">Sick Leave</span>
+                                        <span class="leave-dates"><i class="fa-regular fa-calendar"></i> Oct 10 - Oct 11</span>
+                                    </div>
+                                </div>
+                                <div class="request-actions">
+                                    <button class="btn-approve"><i class="fa-solid fa-check"></i> Approve</button>
+                                    <button class="btn-reject"><i class="fa-solid fa-xmark"></i> Reject</button>
+                                </div>
+                            </div>
+                            <div class="request-item">
+                                <div class="request-details">
+                                    <div class="request-employee">Michael Scott</div>
+                                    <div class="request-meta">
+                                        <span class="leave-type">Personal Leave</span>
+                                        <span class="leave-dates"><i class="fa-regular fa-calendar"></i> Dec 20 - Dec 24</span>
+                                    </div>
+                                </div>
+                                <div class="request-actions">
+                                    <button class="btn-approve"><i class="fa-solid fa-check"></i> Approve</button>
+                                    <button class="btn-reject"><i class="fa-solid fa-xmark"></i> Reject</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- View 4: Recruitment (ATS) -->
+                <section id="recruitment-view" class="view">
+                    <div class="action-bar">
+                        <h2>Active Pipeline</h2>
+                        <button class="btn-primary"><i class="fa-solid fa-plus"></i> New Posting</button>
+                    </div>
+                    <div class="kanban-board">
+                        <div class="kanban-column">
+                            <div class="kanban-header">Applied <span class="badge">2</span></div>
+                            <div class="kanban-card">
+                                <h4>Tom Harris</h4>
+                                <p>Frontend Developer</p>
+                                <span class="date-badge">Applied 2d ago</span>
+                            </div>
+                            <div class="kanban-card">
+                                <h4>Mia Wong</h4>
+                                <p>Product Designer</p>
+                                <span class="date-badge">Applied 3d ago</span>
+                            </div>
+                        </div>
+                        <div class="kanban-column">
+                            <div class="kanban-header">Interviewing <span class="badge">1</span></div>
+                            <div class="kanban-card">
+                                <h4>James Cole</h4>
+                                <p>Marketing Lead</p>
+                                <span class="status-badge warning">2nd Round</span>
+                            </div>
+                        </div>
+                        <div class="kanban-column">
+                            <div class="kanban-header">Offered <span class="badge">1</span></div>
+                            <div class="kanban-card">
+                                <h4>Nina Patel</h4>
+                                <p>Backend Engineer</p>
+                                <span class="status-badge active">Offer Sent</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- View 5: Performance & OKRs -->
+                <section id="performance-view" class="view">
+                    <div class="dashboard-columns">
+                        <div class="column-card">
+                            <h2>Department OKRs</h2>
+                            <div class="okr-list">
+                                <div class="okr-item">
+                                    <div class="okr-header">
+                                        <span class="okr-title">Complete Q3 Training Modules</span>
+                                        <span class="okr-value" id="okr-val-1">75%</span>
+                                    </div>
+                                    <div class="okr-control">
+                                        <input type="range" class="okr-slider" min="0" max="100" value="75" id="okr-slider-1">
+                                        <button class="btn-primary btn-sm" onclick="updateOKR(1)">Update</button>
+                                    </div>
+                                </div>
+                                <div class="okr-item">
+                                    <div class="okr-header">
+                                        <span class="okr-title">Reduce Bug Backlog</span>
+                                        <span class="okr-value" id="okr-val-2">40%</span>
+                                    </div>
+                                    <div class="okr-control">
+                                        <input type="range" class="okr-slider" min="0" max="100" value="40" id="okr-slider-2">
+                                        <button class="btn-primary btn-sm" onclick="updateOKR(2)">Update</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column-card">
+                            <h2>360-Degree Feedback</h2>
+                            <div class="feedback-card">
+                                <div class="feedback-header">
+                                    <div class="rating-badge">
+                                        <i class="fa-solid fa-star"></i> 4.8 <span style="font-weight:400; font-size:0.75rem;">/ 5.0</span>
+                                    </div>
+                                    <span>Top Performer</span>
+                                </div>
+                                <div class="testimonial">
+                                    <p>"Jane consistently goes above and beyond in her projects. She is a natural leader and a great mentor to the junior engineers."</p>
+                                    <span class="testimonial-author">- Peer Review, Sep 2023</span>
+                                </div>
+                                <div class="testimonial">
+                                    <p>"Excellent communication skills, though sometimes over-commits to too many simultaneous tasks."</p>
+                                    <span class="testimonial-author">- Manager Review, Jun 2023</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- View 6: Payroll & Reports -->
+                <section id="payroll-view" class="view">
+                    <div class="dashboard-columns" style="margin-bottom: 24px;">
+                        <div class="column-card">
+                            <h2>Salary & Analytics</h2>
+                            <h4 style="margin-bottom: 12px; color: var(--text-secondary); font-size: 0.875rem;">Department Budget Allocations</h4>
+                            <div class="css-bar-graph">
+                                <div class="bar-row">
+                                    <span class="bar-label">Engineering</span>
+                                    <div class="bar-track"><div class="bar-fill" style="width: 65%;"></div></div>
+                                    <span class="bar-value">65%</span>
+                                </div>
+                                <div class="bar-row">
+                                    <span class="bar-label">Product</span>
+                                    <div class="bar-track"><div class="bar-fill" style="width: 20%;"></div></div>
+                                    <span class="bar-value">20%</span>
+                                </div>
+                                <div class="bar-row">
+                                    <span class="bar-label">Marketing</span>
+                                    <div class="bar-track"><div class="bar-fill" style="width: 15%;"></div></div>
+                                    <span class="bar-value">15%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column-card">
+                            <h2>Expenditures Breakdown</h2>
+                            <ul class="breakdown-list">
+                                <li>
+                                    <span>Net Salary</span>
+                                    <span class="breakdown-val">$124,500</span>
+                                </li>
+                                <li>
+                                    <span>Taxes (Withholding)</span>
+                                    <span class="breakdown-val text-danger">-$38,200</span>
+                                </li>
+                                <li>
+                                    <span>Benefits & 401k</span>
+                                    <span class="breakdown-val text-danger">-$12,400</span>
+                                </li>
+                                <li class="breakdown-total">
+                                    <span>Total Gross Payroll</span>
+                                    <span>$175,100</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="list-card">
+                        <h2>Paystub Generator</h2>
+                        <div class="paystub-list">
+                            <div class="paystub-item">
+                                <div class="paystub-info">
+                                    <i class="fa-solid fa-file-invoice-dollar" style="color: var(--text-secondary); font-size: 1.25rem;"></i>
+                                    <div>
+                                        <strong>Jane Doe - September 2023</strong>
+                                        <span style="display:block; font-size: 0.75rem; color: var(--text-secondary);">Period: Sep 1 - Sep 30</span>
+                                    </div>
+                                </div>
+                                <button class="btn-secondary btn-download" onclick="downloadPaystub(this)"><i class="fa-solid fa-download"></i> Download</button>
+                            </div>
+                            <div class="paystub-item">
+                                <div class="paystub-info">
+                                    <i class="fa-solid fa-file-invoice-dollar" style="color: var(--text-secondary); font-size: 1.25rem;"></i>
+                                    <div>
+                                        <strong>Jane Doe - August 2023</strong>
+                                        <span style="display:block; font-size: 0.75rem; color: var(--text-secondary);">Period: Aug 1 - Aug 31</span>
+                                    </div>
+                                </div>
+                                <button class="btn-secondary btn-download" onclick="downloadPaystub(this)"><i class="fa-solid fa-download"></i> Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- View 7: Settings -->
+                <section id="settings-view" class="view">
+                    <div class="dashboard-columns">
+                        <div class="column-card">
+                            <h2>Company Profile</h2>
+                            <div class="form-group" style="margin-top: 16px;">
+                                <label style="display:block; margin-bottom: 8px; font-weight: 500;">Company Name</label>
+                                <input type="text" value="Acme Corporation" disabled style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-color); color: var(--text-secondary);">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Employee Profile Drawer -->
+    <div id="profile-drawer-overlay" class="drawer-overlay"></div>
+    <aside id="profile-drawer" class="profile-drawer">
+        <div class="drawer-header">
+            <h2>Employee Profile</h2>
+            <button class="close-drawer" id="close-drawer-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-content">
+            <div class="contact-card">
+                <div class="avatar-lg" id="drawer-avatar">AS</div>
+                <div class="contact-info">
+                    <h3 id="drawer-name">Alice Smith</h3>
+                    <p id="drawer-role">Senior Software Engineer</p>
+                    <div class="contact-details">
+                        <span><i class="fa-solid fa-envelope"></i> a.smith@acmecorp.com</span>
+                        <span><i class="fa-solid fa-phone"></i> +1 (555) 123-4567</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="drawer-section">
+                <h4>Onboarding Checklist</h4>
+                <ul class="checklist">
+                    <li><label><input type="checkbox" checked disabled> IT Equipment Setup</label></li>
+                    <li><label><input type="checkbox" checked disabled> HR System Orientation</label></li>
+                    <li><label><input type="checkbox"> Department Welcome Lunch</label></li>
+                    <li><label><input type="checkbox"> Benefit Enrollment</label></li>
+                </ul>
+            </div>
+
+            <div class="drawer-section">
+                <h4>Documents Repository</h4>
+                <div class="doc-grid">
+                    <div class="doc-item">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <span>Employment Contract.pdf</span>
+                    </div>
+                    <div class="doc-item">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <span>W4_Tax_Form.pdf</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Add Employee Modal Overlay -->
+    <div id="add-employee-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Employee</h2>
+                <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="add-employee-form">
+                <div class="form-group">
+                    <label for="emp-name">Full Name</label>
+                    <input type="text" id="emp-name" placeholder="e.g. Jane Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="emp-dept">Department</label>
+                    <select id="emp-dept" required>
+                        <option value="">Select Department...</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="Product">Product</option>
+                        <option value="Design">Design</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Human Resources">Human Resources</option>
+                        <option value="Sales">Sales</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="emp-role">Role / Title</label>
+                    <input type="text" id="emp-role" placeholder="e.g. Software Engineer" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary cancel-modal">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Employee</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

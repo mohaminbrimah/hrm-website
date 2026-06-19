@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRM Pro Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>HRM Pro</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active" data-target="dashboard-view">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-link" data-target="employees-view">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Employees</span>
+                </a>
+                <a href="#" class="nav-link" data-target="attendance-view">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Attendance</span>
+                </a>
+                <a href="#" class="nav-link" data-target="leaves-view">
+                    <i class="fa-solid fa-umbrella-beach"></i>
+                    <span>Leave Management</span>
+                </a>
+                <a href="#" class="nav-link" data-target="departments-view">
+                    <i class="fa-solid fa-building"></i>
+                    <span>Departments</span>
+                </a>
+                <a href="#" class="nav-link" data-target="reports-view">
+                    <i class="fa-solid fa-chart-bar"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="#" class="nav-link" data-target="settings-view">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Toggle menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h1 id="page-title">Dashboard Overview</h1>
+                </div>
+                <div class="user-profile-container">
+                    <div class="user-profile" id="profile-dropdown-btn">
+                        <div class="avatar" id="user-avatar">AD</div>
+                        <span class="profile-name" id="user-name">Administrator</span>
+                        <i class="fa-solid fa-chevron-down text-sm"></i>
+                    </div>
+                    <div class="profile-dropdown" id="profile-dropdown">
+                        <a href="#"><i class="fa-solid fa-user"></i> My Profile</a>
+                        <a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                    </div>
+                </div>
+            </header>
+
+            <div class="views-container">
+                <!-- Dashboard View -->
+                <section id="dashboard-view" class="view active">
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-icon"><i class="fa-solid fa-user-group"></i></div>
+                            <div class="kpi-info">
+                                <span class="kpi-label">Total Employees</span>
+                                <span class="kpi-value" id="total-employees">142</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon pending"><i class="fa-solid fa-clock"></i></div>
+                            <div class="kpi-info">
+                                <span class="kpi-label">Pending Leaves</span>
+                                <span class="kpi-value highlight" id="pending-leaves">7</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon"><i class="fa-solid fa-building"></i></div>
+                            <div class="kpi-info">
+                                <span class="kpi-label">Departments</span>
+                                <span class="kpi-value" id="total-departments">6</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-columns">
+                        <div class="column-card">
+                            <h2>Quick Actions</h2>
+                            <div class="quick-actions">
+                                <button class="btn-primary" id="quick-add-employee">
+                                    <i class="fa-solid fa-user-plus"></i> Add Employee
+                                </button>
+                                <button class="btn-secondary" id="quick-mark-attendance">
+                                    <i class="fa-solid fa-calendar-check"></i> Mark Attendance
+                                </button>
+                                <button class="btn-secondary" id="quick-new-leave">
+                                    <i class="fa-solid fa-umbrella-beach"></i> New Leave Request
+                                </button>
+                            </div>
+                        </div>
+                        <div class="column-card">
+                            <h2>Today's Attendance</h2>
+                            <div class="attendance-summary" id="today-attendance">
+                                <div class="attendance-stat">
+                                    <span class="stat-value">128</span>
+                                    <span class="stat-label">Present</span>
+                                </div>
+                                <div class="attendance-stat">
+                                    <span class="stat-value">8</span>
+                                    <span class="stat-label">Absent</span>
+                                </div>
+                                <div class="attendance-stat">
+                                    <span class="stat-value">6</span>
+                                    <span class="stat-label">Late</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="list-card" style="margin-top: 24px;">
+                        <h2>Recent Leave Requests</h2>
+                        <div class="request-list" id="recent-leaves">
+                            <div class="request-item">
+                                <div class="request-details">
+                                    <div class="request-employee">No pending requests</div>
+                                    <div class="request-meta">
+                                        <span class="leave-type">Dashboard</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Employees View -->
+                <section id="employees-view" class="view">
+                    <div class="action-bar">
+                        <div class="search-box">
+                            <i class="fa-solid fa-search"></i>
+                            <input type="text" id="employee-search" placeholder="Search employees...">
+                        </div>
+                        <button id="add-employee-btn" class="btn-primary">
+                            <i class="fa-solid fa-plus"></i> Add Employee
+                        </button>
+                    </div>
+                    
+                    <div class="table-card">
+                        <table class="data-table" id="employee-table">
+                            <thead>
+                                <tr>
+                                    <th>Employee ID</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Position</th>
+                                    <th>Hire Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Attendance View -->
+                <section id="attendance-view" class="view">
+                    <div class="action-bar">
+                        <div class="date-filter">
+                            <input type="date" id="attendance-date" value="">
+                        </div>
+                        <button id="mark-attendance-btn" class="btn-primary">
+                            <i class="fa-solid fa-plus"></i> Mark Attendance
+                        </button>
+                    </div>
+
+                    <div class="table-card">
+                        <table class="data-table" id="attendance-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Employee</th>
+                                    <th>Check In</th>
+                                    <th>Check Out</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Leave Management View -->
+                <section id="leaves-view" class="view">
+                    <div class="action-bar">
+                        <div class="tabs">
+                            <button class="tab-btn active" data-tab="leave-requests">Leave Requests</button>
+                            <button class="tab-btn" data-tab="leave-balances">Leave Balances</button>
+                        </div>
+                        <button id="add-leave-btn" class="btn-primary">
+                            <i class="fa-solid fa-plus"></i> New Request
+                        </button>
+                    </div>
+
+                    <div class="tab-content active" id="leave-requests-tab">
+                        <div class="list-card">
+                            <table class="data-table" id="leave-table">
+                                <thead>
+                                    <tr>
+                                        <th>Employee</th>
+                                        <th>Leave Type</th>
+                                        <th>Start Date</th>
+                                        <th>End Date</th>
+                                        <th>Days</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="leave-balances-tab">
+                        <div class="table-card">
+                            <table class="data-table" id="leave-balances-table">
+                                <thead>
+                                    <tr>
+                                        <th>Employee</th>
+                                        <th>Annual Leave</th>
+                                        <th>Sick Leave</th>
+                                        <th>Personal Leave</th>
+                                        <th>Total Used</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Departments View -->
+                <section id="departments-view" class="view">
+                    <div class="action-bar">
+                        <h2>Department Management</h2>
+                        <button id="add-department-btn" class="btn-primary">
+                            <i class="fa-solid fa-plus"></i> Add Department
+                        </button>
+                    </div>
+
+                    <div class="table-card">
+                        <table class="data-table" id="departments-table">
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Department</th>
+                                    <th>Head</th>
+                                    <th>Employee Count</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Reports View -->
+                <section id="reports-view" class="view">
+                    <div class="action-bar">
+                        <h2>Reports & Analytics</h2>
+                    </div>
+
+                    <div class="report-cards">
+                        <div class="report-card" data-report="attendance">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <h3>Attendance Report</h3>
+                            <p>View employee attendance statistics and trends</p>
+                        </div>
+                        <div class="report-card" data-report="leave">
+                            <i class="fa-solid fa-umbrella-beach"></i>
+                            <h3>Leave Report</h3>
+                            <p>Analyze leave usage and patterns</p>
+                        </div>
+                        <div class="report-card" data-report="employee">
+                            <i class="fa-solid fa-users"></i>
+                            <h3>Employee Report</h3>
+                            <p>Employee directory and statistics</p>
+                        </div>
+                        <div class="report-card" data-report="department">
+                            <i class="fa-solid fa-building"></i>
+                            <h3>Department Report</h3>
+                            <p>Department-wise analytics</p>
+                        </div>
+                    </div>
+
+                    <div class="list-card" style="margin-top: 24px;">
+                        <h2>Generated Reports</h2>
+                        <div id="generated-reports">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings View -->
+                <section id="settings-view" class="view">
+                    <div class="dashboard-columns">
+                        <div class="column-card">
+                            <h2>Account Settings</h2>
+                            <div class="form-group" style="margin-top: 16px;">
+                                <label>Full Name</label>
+                                <input type="text" id="settings-name" value="">
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="settings-email" value="">
+                            </div>
+                            <button id="save-account-settings-btn" class="btn-primary">Save Changes</button>
+                            <span id="account-settings-status" class="settings-status"></span>
+                        </div>
+                        <div class="column-card">
+                            <h2>Company Settings</h2>
+                            <div class="form-group" style="margin-top: 16px;">
+                                <label>Company Name</label>
+                                <input type="text" id="company-name" value="Acme Corporation">
+                            </div>
+                            <div class="form-group">
+                                <label>Leave Year Start</label>
+                                <select id="leave-year-start">
+                                    <option value="January">January</option>
+                                    <option value="April">April</option>
+                                </select>
+                            </div>
+                            <button id="save-company-settings-btn" class="btn-primary">Save Company Settings</button>
+                            <span id="company-settings-status" class="settings-status"></span>
+                        </div>
+                    </div>
+                </section>
+        </main>
+    </div>
+
+    <!-- Employee Modal -->
+    <div id="employee-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="employee-modal-title">Add Employee</h2>
+                <button type="button" class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="employee-form">
+                <div class="form-group">
+                    <label for="emp-employee-id">Employee ID</label>
+                    <input type="text" id="emp-employee-id" placeholder="e.g. EMP001" required>
+                </div>
+                <div class="form-group">
+                    <label for="emp-first-name">First Name</label>
+                    <input type="text" id="emp-first-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="emp-last-name">Last Name</label>
+                    <input type="text" id="emp-last-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="emp-email">Email</label>
+                    <input type="email" id="emp-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="emp-phone">Phone</label>
+                    <input type="tel" id="emp-phone">
+                </div>
+                <div class="form-group">
+                    <label for="emp-department">Department</label>
+                    <select id="emp-department"></select>
+                </div>
+                <div class="form-group">
+                    <label for="emp-position">Position</label>
+                    <input type="text" id="emp-position">
+                </div>
+                <div class="form-group">
+                    <label for="emp-hire-date">Hire Date</label>
+                    <input type="date" id="emp-hire-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="emp-salary">Salary</label>
+                    <input type="number" id="emp-salary" min="0" step="0.01">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary cancel-modal">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Employee</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Attendance Modal -->
+    <div id="attendance-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="attendance-modal-title">Mark Attendance</h2>
+                <button type="button" class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="attendance-form">
+                <div class="form-group">
+                    <label for="att-date">Date</label>
+                    <input type="date" id="att-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="att-employee">Employee</label>
+                    <select id="att-employee" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="att-status">Status</label>
+                    <select id="att-status" required>
+                        <option value="present">Present</option>
+                        <option value="absent">Absent</option>
+                        <option value="late">Late</option>
+                        <option value="half_day">Half Day</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="att-check-in">Check In Time</label>
+                    <input type="time" id="att-check-in">
+                </div>
+                <div class="form-group">
+                    <label for="att-check-out">Check Out Time</label>
+                    <input type="time" id="att-check-out">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary cancel-modal">Cancel</button>
+                    <button type="submit" class="btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Leave Request Modal -->
+    <div id="leave-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="leave-modal-title">New Leave Request</h2>
+                <button type="button" class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="leave-form">
+                <div class="form-group">
+                    <label for="leave-employee">Employee</label>
+                    <select id="leave-employee" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="leave-type">Leave Type</label>
+                    <select id="leave-type" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="leave-start">Start Date</label>
+                    <input type="date" id="leave-start" required>
+                </div>
+                <div class="form-group">
+                    <label for="leave-end">End Date</label>
+                    <input type="date" id="leave-end" required>
+                </div>
+                <div class="form-group">
+                    <label for="leave-reason">Reason</label>
+                    <textarea id="leave-reason" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary cancel-modal">Cancel</button>
+                    <button type="submit" class="btn-primary">Submit Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Department Modal -->
+    <div id="department-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="department-modal-title">Add Department</h2>
+                <button type="button" class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="department-form">
+                <div class="form-group">
+                    <label for="dept-code">Department Code</label>
+                    <input type="text" id="dept-code" placeholder="e.g. ENG" required>
+                </div>
+                <div class="form-group">
+                    <label for="dept-name">Department Name</label>
+                    <input type="text" id="dept-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="dept-head">Department Head</label>
+                    <select id="dept-head"></select>
+                </div>
+                <div class="form-group">
+                    <label for="dept-description">Description</label>
+                    <textarea id="dept-description" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary cancel-modal">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Department</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

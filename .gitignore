@@ -1,0 +1,8 @@
+node_modules/
+hrm.db
+.kilo/
+reports/
+*.log
+.DS_Store
+.env
+.env.local

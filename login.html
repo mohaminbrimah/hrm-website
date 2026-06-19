@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRM Pro - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-brand">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>HRM Pro</span>
+            </div>
+            <h2>Welcome Back</h2>
+            <p class="login-subtitle">Sign in to your account to continue</p>
+            
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <input type="email" id="email" placeholder="admin@hrmsystem.com" required>
+                        <i class="fa-solid fa-envelope input-icon"></i>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <button type="button" id="toggle-password" class="toggle-password">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="remember">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                </div>
+                
+                <button type="submit" class="btn-primary login-btn">
+                    <span>Sign In</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                
+                <div class="login-credentials">
+                    <p><strong>Test user:</strong> admin@hrmsystem.com</p>
+                    <p><strong>Password:</strong> admin123</p>
+                </div>
+                
+                <div id="login-error" class="error-message"></div>
+            </form>
+            
+            <div class="login-footer">
+                <p>Don't have an account? <a href="#">Contact Administrator</a></p>
+            </div>
+        </div>
+        
+        <div class="login-decoration">
+            <div class="decoration-content">
+                <span class="hero-kicker"><i class="fa-solid fa-briefcase"></i> Human Resource Management</span>
+                <h3>Search smarter. <span>Manage better.</span></h3>
+                <p>Track employees, attendance, leaves, departments, and reports in one polished HR workspace inspired by modern recruitment portals.</p>
+                <div class="hero-search">
+                    <div class="hero-search-field"><i class="fa-solid fa-magnifying-glass"></i><span>Search employees, departments...</span></div>
+                    <div class="hero-search-field"><i class="fa-solid fa-location-dot"></i><span>All locations</span></div>
+                    <button type="button" class="hero-search-button">Search</button>
+                </div>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Employee Management</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>Attendance Tracking</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-umbrella-beach"></i>
+                        <span>Leave Management</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Reports & Analytics</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="login.js"></script>
+</body>
+</html>
